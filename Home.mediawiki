@@ -1,6 +1,4 @@
-Welcome to the libusb-win32 wiki
-
-!libusb-win32
+==libusb-win32==
 
 libusb-win32 is now in Bug-Fix-Only maintenance mode. It is recommended new project should migrate to libusb-1.0 API and use libusb Windows (http://libusb.info) instead. For Windows only project, you can also look at libusbK below (http://libusbk.sourceforge.net/UsbK3/index.html)
 
@@ -8,7 +6,7 @@ libusb-win32 is a port of the USB library libusb 0.1 (http://sourceforge.net/pro
 
 Vista/7/2008/2008R2 64 bit are supported from version 1.2.0.0 since a Microsoft KMCS accepted digital signature is embedded in the kernel driver libusb0.sys.
 
-Features:
+==Features:==
 Can be used as a filter driver for existing, already installed devices. This feature allows libusb-win32 to communicate with many installed USB device.
 
 Starting with v1.2.2.0, a GUI (filter wizard) is provided and it is only to attach the filter driver to particular USB device of interests. So this should be safer to use than the older behavior which tries to attach the filter to all USB device (acting as class filters to all possible device class). It is still possible to do that by using the console version of install-filter.exe but this is only recommended to be used by developers and power users since this could potentially cause BSODs.
@@ -28,7 +26,7 @@ Supports all USB transfer: Control, Bulk, Interrupt and Isochronous transfers. T
 Supports all Standard Device Requests (control messages) described in chapter 9 of the USB specification.
 Supports vendor specific control messages.
 
-License
+==License==
 
 The library (DLL and import lib, examples, installers) is distributed under the terms of the GNU Lesser General Public License (LGPL http://www.gnu.org/licenses/licenses.html#LGPL). Take note the installers in the older versions of libusb-win32 (before 1.2.0.0) is distributed under GPL, not LGPL.
 
@@ -38,7 +36,7 @@ This license combination explicitly allows the use of this library in commercial
 
 In the future the project administrators will add a New BSD option to the license to address the WHQL Licensing issue.
 
-Support
+==Support==
 
 If something isn't working as expected, make sure that you have installed the the latest version of libusb-win32 and the latest service packs for your OS before requesting for any support.
 
@@ -50,11 +48,11 @@ Debug version of the libusb-win32 are provided from libusb-1.2.3.0 onwards. Toge
 
 You should also read the FAQ (Frequently Asked Questions) Wiki Page https://sourceforge.net/p/libusb-win32/wiki/Faq/.
 
-Download
+==Download==
 
 Source code and binary packages can be downloaded from the project download site https://sourceforge.net/projects/libusb-win32/files/ . Source code is also available via anonymous Subversion checkout https://sourceforge.net/p/libusb-win32/code/HEAD/tree/.
 
-Installation
+===Installation===
 '''Installation'''
 '''Filter Driver Installation'''
 Please use the latest release version.
@@ -128,7 +126,7 @@ Choose 'Properties->Driver->Update'. Disable the automatic installation and sele
 
 Since 1.2.1.0, inf-wizard.exe can be used to automatically install/update the device driver.
 
-Development
+==Development==
 
 '''Requirements to build libusb-win32 from source package'''
 
@@ -171,7 +169,7 @@ If you are porting a libusb 0.1.x based program from Unix style systems to Windo
 
 Please also refer to the following section on documentation and examples.
 
-Documentation and Examples
+==Documentation and Examples==
 
 This is the detailed libusb-win32 Documentation https://sourceforge.net/p/libusb-win32/wiki/Documentation/.
 The excellent libusb-1.0 documentation (http://libusb.sourceforge.net/api-1.0/) can also serve as a good reference even though the API is not compatible.
@@ -183,13 +181,13 @@ libusbK (http://libusbk.sourceforge.net/UsbK3/index.html) is the next-generation
 
 Currently libusbK is under active development. On the other hand, libusb0.sys and libusb-win32 API will still be supported (bug fix mode) even though no new features will be added.
 
-Portability
+==Portability==
 
 libusb-0.1 is widely supported by operating systems like Linux, FreeBSD, NetBSD, OpenBSD, Darwin/MacOS X and Solaris. libusb-win32 is API compatible with libusb 0.1. So it will greatly help you porting your libusb-0.1 based application to Windows.
 
 FreeBSD 8/9 includes a new FreeBSD-specific reimplementation of the libusb-0.1 API, so your applications will probably work there too. The source code for this library can be found here (http://svn.freebsd.org/viewvc/base/head/lib/libusb/).
 
-Mailing list
+==Mailing list==
 
 The libusb-win32-devel mailing list exists for both users of the library and developers interested in contributing to the library itself.
 
@@ -198,7 +196,7 @@ The libusb-win32-devel mailing list exists for both users of the library and dev
 * Archives at GMANE (http://news.gmane.org/gmane.comp.lib.libusb.devel.windows)
 * Archives at Nabble (http://libusb.6.n5.nabble.com/LibUSB-Dev-Win32-f9663.html)
 
-Links
+==Links==
 
 libusb(http://sourceforge.net/projects/libusb): The main libusb project from which libusb-win32 is derived.
 libusb.org(http://www.libusb.info): The new libusb website.
