@@ -52,21 +52,30 @@ You should also read the FAQ (Frequently Asked Questions) Wiki Page https://sour
 
 Source code and binary packages can be downloaded from the project download site https://sourceforge.net/projects/libusb-win32/files/ . Source code is also available via anonymous Subversion checkout https://sourceforge.net/p/libusb-win32/code/HEAD/tree/.
 
-===Installation===
+==Installation==
+
 '''Installation'''
+
 '''Filter Driver Installation'''
+
 Please use the latest release version.
+
 Versions up until 0.1.12.2 have serious bugs related to the filter drivers under Vista and Windows 7 and some XP installations. Please use later versions (1.1.14.0 or newer). For 64bit Windows Vista/7/2008/2008R2, the version should be 1.2.0.0 or later. We always recommend users to use the latest release version available.
 The filters driver is installed by a user friendly GUI installer which makes the install and uninstall process easier and more secure. Starting with 1.2.2.0, a GUI for installing the filter driver (Filter Wizard) is the preferred way to use the filter. It only tries to attach the filter driver to a particular USB device. You can still use the command line install-filter.exe application to install class filter. But it is not recommended.
 Log in as a user with administrator privileges.
 
 Download (https://sourceforge.net/projects/libusb-win32/files/) the latest filter driver installer (libusb-win32-devel-filter-x.x.x.x.zip and then unzip, or libusb-win32-devel-filter-x.x.x.x.exe ).
+
 Close all applications which use USB devices before installing.
+
 Run the installer, and follow its instructions. Do not run the installer from an USB storage device, this is especially important for versions prior to 1.2.2.0.
+
 Run the test program (testlibusb-win.exe) from the system's start menu. This program will verify the correct installation and print the descriptors of the USB devices accessible by the library.
+
 A reboot may not be necessary but is recommended.
 
 '''Device Driver Installation'''
+
 Please use the latest release version.
 
 The device driver is distributed as a separate package which includes everything to use libusb-win32 for single devices as a normal device driver. The installation of the filter driver is not necessary any more!
@@ -97,7 +106,9 @@ Starting from version 1.2.1.0, the inf-wizard.exe has embedded driver binaries a
 '''Removing'''
 
 Removing the Filter Driver
+
 To remove device filter driver, run the GUI filter driver wizard to remove it.
+
 To remove the class filter driver open the Control Panel, open 'Software', choose the 'LibUsb-Win32-x.x.x.x' entry, and remove it. Take note class filter driver is not recommended to be used.
 A reboot isn't necessary.
 
@@ -143,6 +154,7 @@ Borland C++ 5.5 (https://downloads.embarcadero.com/free/c_builder) or above is o
 Inno Setup 5 or above (http://www.jrsoftware.org/isinfo.php) install system is required if you want to build the installer.
 
 '''Build Process'''
+
 Until 0.1.12.2 (including 0.1.12.2), the package is built with a standard Makefile under MinGW/MSys. Starting from version 1.1.4.0, MinGW/MSys can only be used to to build 32bit library and test programs.
 
 Download the latest source code.
@@ -199,15 +211,27 @@ The libusb-win32-devel mailing list exists for both users of the library and dev
 ==Links==
 
 libusb(http://sourceforge.net/projects/libusb): The main libusb project from which libusb-win32 is derived.
-libusb.org(http://www.libusb.info): The new libusb website.
+
+libusb(http://www.libusb.info): The new libusb website.
+
 libusbdotnet(http://sourceforge.net/projects/libusbdotnet): .Net and Mono wrapper for libusb, libusb-win32 and more.
+
 pyusb(http://sourceforge.net/projects/pyusb): Python wrapper for libusb, libusb-win32 and more.
+
 usb.org(http://www.usb.org): The place to get USB specifications and other general information about USB.
+
 www.lvr.com (http://www.lvr.com/usb.htm): A lot of information about USB hardware and software development.
+
 Beyondlogic.org (http://www.beyondlogic.org): Another site with information about USB hardware and software development.
+
 USB Made Simple (http://www.usbmadesimple.co.uk): Introduction to the ABCs of USB.
+
 MCCI (http://www.mcci.com): Sells commercial generic USB drivers for Windows.
+
 Jungo (http://www.jungo.com): Another vendor of generic USB drivers.
+
 Thesycon (http://www.thesycon.de): Another vendor of generic USB drivers.
+
 Microsoft MSDN (http://msdn.microsoft.com): You can find Windows specific information about USB Driver development from MSDN.
+
 libwdi (https://github.com/pbatard/libwdi): Related project -- Windows Driver Installer library libwdi
