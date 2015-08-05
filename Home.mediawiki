@@ -6,7 +6,8 @@ libusb-win32 is a port of the USB library libusb 0.1 (http://sourceforge.net/pro
 
 Vista/7/2008/2008R2 64 bit are supported from version 1.2.0.0 since a Microsoft KMCS accepted digital signature is embedded in the kernel driver libusb0.sys.
 
-==Features:==
+==Features==
+
 Can be used as a filter driver for existing, already installed devices. This feature allows libusb-win32 to communicate with many installed USB device.
 
 Starting with v1.2.2.0, a GUI (filter wizard) is provided and it is only to attach the filter driver to particular USB device of interests. So this should be safer to use than the older behavior which tries to attach the filter to all USB device (acting as class filters to all possible device class). It is still possible to do that by using the console version of install-filter.exe but this is only recommended to be used by developers and power users since this could potentially cause BSODs.
@@ -105,7 +106,7 @@ Starting from version 1.2.1.0, the inf-wizard.exe has embedded driver binaries a
 
 '''Removing'''
 
-Removing the Filter Driver
+'''Removing the Filter Driver'''
 
 To remove device filter driver, run the GUI filter driver wizard to remove it.
 
@@ -114,18 +115,18 @@ A reboot isn't necessary.
 
 If the above failed, you can manually run "install-filer -u" as admin. After that you can remove the other relevant files. Again, take note class filter driver is not recommended to be used.
 
-Removing the Device Driver
+'''Removing the Device Driver'''
 
 The device driver can not be easily removed from the system. You can however try to use usbdeview http://www.nirsoft.net/utils/usb_devices_view.html to remove the entries. Under Vista and Windows 7, you can use pnputil (http://msdn.microsoft.com/en-us/library/ff550419%28v=vs.85%29.aspx) to remove the driver package.
 
 '''Updating'''
 
-Updating the Filter Driver
+'''Updating the Filter Driver'''
 
 Remove the old version first (see above). This is the recommended method even though it is not strictly necessary.
 Install the new version as described above.
 
-Updating the Device Driver
+'''Updating the Device Driver'''
 
 Download (https://sourceforge.net/projects/libusb-win32/files/) the latest device driver binary package (libusb-win32-device-bin-x.x.x.x.zip or tar.gz).
 
@@ -188,10 +189,11 @@ The excellent libusb-1.0 documentation (http://libusb.sourceforge.net/api-1.0/) 
 
 The source codes can also serve as some kind of documentation for the libusb-win32 developers. However, examples are often the best documentations for Open Source Projects like libusb and libusb-win32, especially for the users of the library. Here are some links to https://sourceforge.net/p/libusb-win32/wiki/Examples/ using libusb-0.1 and libusb-win32. Language wrappers (DotNet, Python, Perl, Ruby, Java, etc) are also listed.
 
-libusbK: Future of libusb-win32
+==libusbK: Alternative for libusb-win32 for Windows Only Projects ==
+
 libusbK (http://libusbk.sourceforge.net/UsbK3/index.html) is the next-generation libusb-win32 kernel driver and associated library. The kernel driver (libusbK.sys) is based on KMDF and it will work with either libusb-win32 API or native libusbK API. The library (libusbK.dll) works with libusb0.sys, libusbK.sys and winusb.sys . It has dual licenses (Modified BSD and GPL).
 
-Currently libusbK is under active development. On the other hand, libusb0.sys and libusb-win32 API will still be supported (bug fix mode) even though no new features will be added.
+On the other hand, libusb0.sys and libusb-win32 API will still be supported (bug fix mode) even though no new features will be added.
 
 ==Portability==
 
