@@ -1,3 +1,6 @@
+Mirror of Sourceforge.
+https://sourceforge.net/p/libusb-win32/wiki/Home/
+
 ==libusb-win32==
 
 <b>libusb-win32 is now in Bug-Fix-Only maintenance mode. It is recommended new project should migrate to libusb-1.0 API and use libusb Windows (http://libusb.info) instead. For Windows only project, you can also look at libusbK below (http://libusbk.sourceforge.net/UsbK3/index.html).
