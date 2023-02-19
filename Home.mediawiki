@@ -79,7 +79,7 @@ A reboot may not be necessary but is recommended.
 
 '''Device Driver Installation'''
 
-Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 1.2.7.3 version.
+Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 device driver 1.2.7.3 version.
 
 '''Removing'''
 
