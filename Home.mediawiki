@@ -7,21 +7,23 @@ https://sourceforge.net/p/libusb-win32/wiki/Home/
 
 The installer from libusb-win32 does not work under Windows 7/10, please use the GUI installer from libusbK or Zadig.</b>
 
-libusb-win32 is a port of the USB library libusb 0.1 (http://sourceforge.net/projects/libusb) to the Microsoft Windows operating systems (Windows 2000, Windows XP, Windows Vista and Windows 7; Windows 98 SE and Windows ME for versions up to 0.1.12.2 ). The library allows user space applications to access many USB device on Windows in a generic way without writing any line of kernel driver code.
+libusb-win32 is a port of the USB library libusb 0.1 (http://sourceforge.net/projects/libusb) to the Microsoft Windows operating systems (Windows 2000, Windows XP, Windows Vista and Windows 7, 8, 8.1, 10, 11). The library allows user space applications to access many USB device on Windows in a generic way without writing any line of kernel driver code.
 
-Vista/7/2008/2008R2 64 bit are supported from version 1.2.0.0 since a Microsoft KMCS accepted digital signature is embedded in the kernel driver libusb0.sys.
+libusb-win32 1.2.7.3 vevrsion will be the last version to support Windows 7 because of Microsoft kernel driver signing policy change. Windows 10/11 will be the main supported platforms from the next version onwards. 
+
+
 
 ==Features==
 
 Can be used as a filter driver for existing, already installed devices. This feature allows libusb-win32 to communicate with many installed USB device.
 
-Starting with v1.2.2.0, a GUI (filter wizard) is provided and it is only to attach the filter driver to particular USB device of interests. So this should be safer to use than the older behavior which tries to attach the filter to all USB device (acting as class filters to all possible device class). It is still possible to do that by using the console version of install-filter.exe but this is only recommended to be used by developers and power users since this could potentially cause BSODs.
+A GUI (filter wizard) is provided and it is only to attach the filter driver to particular USB device of interests. So this should be safer to use than the older behavior which tries to attach the filter to all USB device (acting as class filters to all possible device class). It is still possible to do that by using the console version of install-filter.exe but this is only recommended to be used by developers and power users since this could potentially cause BSODs.
 
 When you use the device filter mode using the Filter Wizard GUI, you may have to repeat the process if you unplug the device and plug it back in a different port.
 
 Can be used as a normal device driver for devices for which no driver exists (self build/developed USB hardware, etc). You can also replace the existing device driver with libusb-win32 device driver if desired. This is the preferred way to use libusb-win32.
 
-When you use the Inf-Wizard GUI to replace a device with inbox driver (like HID or USB Mass Storage Device), you may need to repeat the process if you plug in a same device but with different serial number. This is because Windows prefers inbox driver (signed) and ranks it higher than the libusb-win32 driver package.
+When you use Zadig or libusbk-inf-wizard GUI to replace a device with inbox driver (like HID or USB Mass Storage Device), you may need to repeat the process if you plug in a same device but with different serial number. This is because Windows prefers inbox driver (signed) and ranks it higher than the libusb-win32 driver package.
 
 The two methods described above can be used in parallel. However, the device driver mode is the preferred way to use libusb-win32 followed by using device filter driver mode. The class filter driver is not recommended to be used.
 
@@ -30,6 +32,7 @@ The two methods described above can be used in parallel. However, the device dri
 Supports all USB transfer: Control, Bulk, Interrupt and Isochronous transfers. Take note the libusb 0.1 under other OS (Linux, Mac OS X, BSDs, etc) does not support Isochronous Transfer. libusb-win32 also has its own asynchronous API which is not available to libusb-0.1 under Linux or other OS.
 
 Supports all Standard Device Requests (control messages) described in chapter 9 of the USB specification.
+
 Supports vendor specific control messages.
 
 ==License==
@@ -64,17 +67,13 @@ Source code and binary packages can be downloaded from the project download site
 
 '''Filter Driver Installation'''
 
-Please use the latest release version.
+Please use the latest release version. 1.2.6.0 is widely used but 1.2.7.3 version is more recommended.
 
-Versions up until 0.1.12.2 have serious bugs related to the filter drivers under Vista and Windows 7 and some XP installations. Please use later versions (1.1.14.0 or newer). For 64bit Windows Vista/7/2008/2008R2, the version should be 1.2.0.0 or later. We always recommend users to use the latest release version available.
-The filters driver is installed by a user friendly GUI installer which makes the install and uninstall process easier and more secure. Starting with 1.2.2.0, a GUI for installing the filter driver (Filter Wizard) is the preferred way to use the filter. It only tries to attach the filter driver to a particular USB device. You can still use the command line install-filter.exe application to install class filter. But it is not recommended.
-Log in as a user with administrator privileges.
+The filters driver is installed by a user friendly GUI installer which makes the install and uninstall process easier and more secure. 
 
 Download (https://sourceforge.net/projects/libusb-win32/files/) the latest filter driver installer (libusb-win32-devel-filter-x.x.x.x.zip and then unzip, or libusb-win32-devel-filter-x.x.x.x.exe ).
 
 Close all applications which use USB devices before installing.
-
-Run the installer, and follow its instructions. Do not run the installer from an USB storage device, this is especially important for versions prior to 1.2.2.0.
 
 Run the test program (testlibusb-win.exe) from the system's start menu. This program will verify the correct installation and print the descriptors of the USB devices accessible by the library.
 
@@ -82,43 +81,13 @@ A reboot may not be necessary but is recommended.
 
 '''Device Driver Installation'''
 
-Please use the latest release version.
-
-The device driver is distributed as a separate package which includes everything to use libusb-win32 for single devices as a normal device driver. The installation of the filter driver is not necessary any more!
-Log in as a user with administrator privileges.
-
-Download (https://sourceforge.net/projects/libusb-win32/files/) the latest device driver binary package (libusb-win32-bin-x.x.x.x.zip).
-
-Extract it to a temporary directory.
-
-Use the INF-Wizard program to generate the INF file (modify the vendor and product IDs, strings etc). Create different inf-files to install different types of devices (devices with different IDs).
-
-Unplug the device(s) from the system. This is optional.
-
-Open the Windows Device Manager and remove all incorrectly installed USB devices (device entries with a yellow exclamation mark). This is optional.
-
-Reconnect the device(s) to the system.
-
-When Windows asks for a driver, choose the inf-file(s) created above. Windows will warn that the driver is is not 'digitally signed'. Ignore this message and continue with the installation. Since version 1.2.0.0, a valid digital signature is embedded inside libusb0.sys for AMD/Intel x86_64 version of Windows so that the users can install the driver as well under 64bit x86_64 version of Windows Vista/7/2008/2008R2. Please read more about the Microsoft Kernel Mode Code Signing (KMCS)(http://www.microsoft.com/whdc/winlogo/drvsign/kmcs_walkthrough.mspx) policy for more information.
-
-Open the Windows Device Manager to verify that the device is installed correctly. 
-
-Run the test program (testlibusb-win.exe) from the 'bin directory'. It should print out the descriptors of your device(s).
-
-A reboot isn't necessary.
-
-Starting from version 1.2.1.0, the inf-wizard.exe has embedded driver binaries and provide an option to install the driver at the end of the process.
+Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 1.2.7.3 version.
 
 '''Removing'''
 
 '''Removing the Filter Driver'''
 
 To remove device filter driver, run the GUI filter driver wizard to remove it.
-
-To remove the class filter driver open the Control Panel, open 'Software', choose the 'LibUsb-Win32-x.x.x.x' entry, and remove it. Take note class filter driver is not recommended to be used.
-A reboot isn't necessary.
-
-If the above failed, you can manually run "install-filer -u" as admin. After that you can remove the other relevant files. Again, take note class filter driver is not recommended to be used.
 
 '''Removing the Device Driver'''
 
@@ -133,15 +102,7 @@ Install the new version as described above.
 
 '''Updating the Device Driver'''
 
-Download (https://sourceforge.net/projects/libusb-win32/files/) the latest device driver binary package (libusb-win32-device-bin-x.x.x.x.zip or tar.gz).
-
-Modify the inf-file as described in the Installation section.
-
-Open the Device Manager and select the device you want to update.
-
-Choose 'Properties->Driver->Update'. Disable the automatic installation and select the new inf-file manually.
-
-Since 1.2.1.0, inf-wizard.exe can be used to automatically install/update the device driver.
+Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 1.2.7.3 version.
 
 ==Development==
 
@@ -149,25 +110,15 @@ Since 1.2.1.0, inf-wizard.exe can be used to automatically install/update the de
 
 A WinXP or later system.
 
-The Windows WDK 6001.18002 or v7600.16385.1. You can get WDK from Microsoft (http://www.microsoft.com/whdc/devtools/wdk/WDKpkg.mspx) . From 1.1.14.0 onwards, WDK will be the official tools to build the kernel driver files since it is the primary tools Windows driver developers use. It will be the official tools to build the release packages as well. MinGW and MinGW-w64 will not be supported as the driver building tool. Even if they can build the driver from the source codes, the resultant libusb0.sys will not be supported.
+The Windows WDK 6001.18002 or v7600.16385.1. You can get WDK from Microsoft (http://www.microsoft.com/whdc/devtools/wdk/WDKpkg.mspx) . From 1.1.14.0 onwards, WDK will be the official tools to build the kernel driver files since it is the primary tools Windows driver developers use. It will be the official tools to build the release packages as well. 
 
-MinGW/Msys (http://www.mingw.org) is optional. It is required if you want to build the MinGW GCC import library to work with the libusb0.dll. It can also be used to build the test programs. MinGW-w64 (http://mingw-w64.sourceforge.net/) is not officially supported but it can be used to build the import library and test programs for 64bit Windows.
-
-Cygwin (http://sources.redhat.com/cygwin) is not officially supported but there is a port of libusb-win32 for Cygwin. Please upgrade to the latest version (1.2.6.0 or later) and please do not use the driver binary and driver installation tools provide by the older Cygwin package which may lead to BSODs or USB lockups.
-
-Borland C++ 5.5 (https://downloads.embarcadero.com/free/c_builder) or above is optional, it is only required to build the import library file for Borland C++. Borland C++ is no longer supported so YMMV with the import library.
+MinGW and MinGW-w64 will not be supported as the driver building tool. Even if they can build the driver from the source codes, the resultant libusb0.sys will not be supported.
 
 Inno Setup 5 or above (http://www.jrsoftware.org/isinfo.php) install system is required if you want to build the installer.
 
 '''Build Process'''
 
-Until 0.1.12.2 (including 0.1.12.2), the package is built with a standard Makefile under MinGW/MSys. Starting from version 1.1.4.0, MinGW/MSys can only be used to to build 32bit library and test programs.
-
-Download the latest source code.
-
-From a Msys shell run the command "make" to build the library and test programs.
-
-Starting from version 1.1.4.0, batch files in the DDK_MAKE directory will be the main tools to build the driver, library, and distribution packages.
+Batch files in the DDK_MAKE directory will be the main tools to build the driver, library, and distribution packages.
 
 Download the latest source code.
 
@@ -179,9 +130,7 @@ To build the distribution archives and the installer run "make.cmd dist". Please
 
 '''For developers who want to use libusb-win32'''
 
-To use libusb-win32 in your own programs include the supplied header file usb.h, and link against the import library (libraries for GCC, BCC, and MSVC 32bit/64bit are available).
-
-To avoid any version conflicts, DO NOT include the DLL libusb0.dll in your application's directory. The DLL is part of the driver and installed automatically to the Windows system directory.
+To use libusb-win32 in your own programs include the supplied header file lusb0_usb.h, and link against the import library or DLL.
 
 If you are porting a libusb 0.1.x based program from Unix style systems to Windows, please take note that libusb-win32 differentiates IN Endpoints and OUT Endpoints. So IN Endpoint 1 is 0x81 and OUT Endpoint 1 is 0x01. One more difference is that you need to call usb_set_configuration() before usb_claim_interface(). This is especially for the filter drive. Take note this is not really necessary under Linux libusb-0.1.
 
@@ -227,17 +176,7 @@ pyusb(http://sourceforge.net/projects/pyusb): Python wrapper for libusb, libusb-
 
 usb.org(http://www.usb.org): The place to get USB specifications and other general information about USB.
 
-www.lvr.com (http://www.lvr.com/usb.htm): A lot of information about USB hardware and software development.
-
-Beyondlogic.org (http://www.beyondlogic.org): Another site with information about USB hardware and software development.
-
 USB Made Simple (http://www.usbmadesimple.co.uk): Introduction to the ABCs of USB.
-
-MCCI (http://www.mcci.com): Sells commercial generic USB drivers for Windows.
-
-Jungo (http://www.jungo.com): Another vendor of generic USB drivers.
-
-Thesycon (http://www.thesycon.de): Another vendor of generic USB drivers.
 
 Microsoft MSDN (http://msdn.microsoft.com): You can find Windows specific information about USB Driver development from MSDN.
 
