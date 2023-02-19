@@ -55,11 +55,11 @@ A mailing list (https://sourceforge.net/mail/?group_id=78138) is available for d
 The project page offers different forms which can be filled out to get support, to report bugs, or to request new features. Please describe your problems and your system as precise as possible (OS, service packs, version of libusb-win32, type of device, output of "testlibusb-win.exe", etc.). This will make solving problems a lot easier.
 Debug version of the libusb-win32 are provided from libusb-1.2.3.0 onwards. Together with Microsoft DebugView http://technet.microsoft.com/en-us/sysinternals/bb896647), detailed debug information can be printed out to facilitate easier debugging process.
 
-You should also read the FAQ (Frequently Asked Questions) Wiki Page https://sourceforge.net/p/libusb-win32/wiki/Faq/.
+You should also read the FAQ (Frequently Asked Questions) at https://github.com/mcuee/libusb-win32/wiki/FAQ.
 
 ==Download==
 
-Source code and binary packages can be downloaded from the project download site https://sourceforge.net/projects/libusb-win32/files/ . Source code is also available via anonymous Subversion checkout https://sourceforge.net/p/libusb-win32/code/HEAD/tree/.
+Source code and binary package release can be downloaded from the either Sourceforge https://sourceforge.net/projects/libusb-win32/files or this github repo. git tree is only available from github.
 
 ==Installation==
 
@@ -110,7 +110,7 @@ Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2
 
 A WinXP or later system.
 
-The Windows WDK 6001.18002 or v7600.16385.1. You can get WDK from Microsoft (http://www.microsoft.com/whdc/devtools/wdk/WDKpkg.mspx) . From 1.1.14.0 onwards, WDK will be the official tools to build the kernel driver files since it is the primary tools Windows driver developers use. It will be the official tools to build the release packages as well. 
+The Windows WDK 6001.18002 or v7600.16385.1. You can get WDK from Microsoft (http://www.microsoft.com/whdc/devtools/wdk/WDKpkg.mspx) . 
 
 MinGW and MinGW-w64 will not be supported as the driver building tool. Even if they can build the driver from the source codes, the resultant libusb0.sys will not be supported.
 
@@ -122,7 +122,7 @@ Batch files in the DDK_MAKE directory will be the main tools to build the driver
 
 Download the latest source code.
 
-Edit make.cfg according to your particular setup (WDK directory, locations of MinGW, Borland C++, Inno Setup, etc).
+Edit make.cfg according to your particular setup (WDK directory, locations of MinGW, Inno Setup, etc).
 
 Use the provided batch files to the build the 32bit/64bit drivers, library and test programs. Please refer to the output of "make.cmd" for more build options.
 
@@ -161,8 +161,6 @@ The libusb-win32-devel mailing list exists for both users of the library and dev
 
 * Subscribe (https://sourceforge.net/mail/?group_id=78138) 
 * Archives at SourceForge (https://sourceforge.net/mailarchive/forum.php?forum_name=libusb-win32-devel)
-* Archives at GMANE (http://news.gmane.org/gmane.comp.lib.libusb.devel.windows)
-* Archives at Nabble (http://libusb.6.n5.nabble.com/LibUSB-Dev-Win32-f9663.html)
 
 ==Links==
 
