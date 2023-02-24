@@ -2,7 +2,7 @@
 
 <b>libusb-win32 is now in Bug-Fix-Only maintenance mode. It is recommended new project should migrate to libusb-1.0 API and use libusb Windows (http://libusb.info) instead. For Windows only project, you can also look at libusbK below (http://libusbk.sourceforge.net/UsbK3/index.html).
 
-The installer from libusb-win32 does not work under Windows 7/10, please use the GUI installer from libusbK or Zadig.</b>
+The installer from libusb-win32 does not work under Windows 7/8/8.1/10/11, please use the GUI installer from libusbK or Zadig.</b>
 <br>
 libusb-win32 is a port of the USB library libusb 0.1 (http://sourceforge.net/projects/libusb) to the Microsoft Windows operating systems (Windows 2000, Windows XP, Windows Vista and Windows 7, 8, 8.1, 10, 11). The library allows user space applications to access many USB device on Windows in a generic way without writing any line of kernel driver code.
 
@@ -14,7 +14,7 @@ Can be used as a filter driver for existing, already installed devices. This fea
 
 A GUI (filter wizard) is provided and it is only to attach the filter driver to particular USB device of interests. So this should be safer to use than the older behavior which tries to attach the filter to all USB device (acting as class filters to all possible device class). It is still possible to do that by using the console version of install-filter.exe but this is only recommended to be used by developers and power users since this could potentially cause BSODs.
 
-When you use the device filter mode using the Filter Wizard GUI, you may have to repeat the process if you unplug the device and plug it back in a different port.
+When you use the device filter mode using the Filter Wizard GUI, you may have to repeat the process if you unplug the device and plug it back in a different port. <b>Please take note that the device filter driver (upper filter) may not work with all USB devices.</b>
 
 Can be used as a normal device driver for devices for which no driver exists (self build/developed USB hardware, etc). You can also replace the existing device driver with libusb-win32 device driver if desired. This is the preferred way to use libusb-win32.
 
