@@ -38,8 +38,6 @@ The driver portion (libusb0.sys) is distributed under the terms of the GNU Gener
 
 This license combination explicitly allows the use of this library in commercial, non-Open-Source applications. Read the licenses carefully and apply all of their requirements before including this library in a commercial application!
 
-In the future the project administrators will add a New BSD option to the license to address the WHQL Licensing issue.
-
 ==Support==
 
 If something isn't working as expected, make sure that you have installed the the latest version of libusb-win32 and the latest service packs for your OS before requesting for any support.
@@ -76,7 +74,7 @@ A reboot may not be necessary but is recommended.
 
 '''Device Driver Installation'''
 
-Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 device driver 1.2.7.3 version.
+Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 device driver 1.2.7.3 version and later.
 
 '''Removing'''
 
