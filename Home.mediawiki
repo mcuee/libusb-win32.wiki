@@ -5,7 +5,7 @@ The installer from libusb-win32 does not work under Windows 7/8/8.1/10/11, pleas
 <br>
 libusb-win32 is a port of the USB library libusb 0.1 (http://sourceforge.net/projects/libusb) to the Microsoft Windows operating systems (Windows 2000, Windows XP, Windows Vista and Windows 7, 8, 8.1, 10, 11). The library allows user space applications to access many USB device on Windows in a generic way without writing any line of kernel driver code.
 
-libusb-win32 1.2.6.0 version will be the last version to support Windows 2000/XP/Vista. libusb-win32 1.2.7.3 vevrsion will be the last version to support Windows 7 because of Microsoft kernel driver signing policy change. Windows 10/11 will be the main supported platforms from the next version onwards. 
+libusb-win32 1.2.6.0 version will be the last version to support Windows 2000/XP/Vista. libusb-win32 1.2.7.3 vevrsion and will be the last version to support Windows 7 because of Microsoft kernel driver signing policy change. Windows 10/11 will be the main supported platforms from libusb-1.3.0.0 version onwards. 
 
 ==Features==
 
@@ -100,25 +100,14 @@ Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2
 
 '''Requirements to build libusb-win32 from source package'''
 
-A WinXP or later system.
+Windows 10 or later system.
 
-The Windows WDK 6001.18002 or v7600.16385.1. You can get WDK from Microsoft (http://www.microsoft.com/whdc/devtools/wdk/WDKpkg.mspx) . 
+VS 2019/VS2022 or later
+Windows WDK for Windows 11 or EWDK WIN11 version
 
 MinGW and MinGW-w64 will not be supported as the driver building tool. Even if they can build the driver from the source codes, the resultant libusb0.sys will not be supported.
 
-Inno Setup 5 or above (http://www.jrsoftware.org/isinfo.php) install system is required if you want to build the installer.
-
-'''Build Process'''
-
-Batch files in the DDK_MAKE directory will be the main tools to build the driver, library, and distribution packages.
-
-Download the latest source code.
-
-Edit make.cfg according to your particular setup (WDK directory, locations of MinGW, Inno Setup, etc).
-
-Use the provided batch files to the build the 32bit/64bit drivers, library and test programs. Please refer to the output of "make.cmd" for more build options.
-
-To build the distribution archives and the installer run "make.cmd dist". Please refer to the output of "make.cmd" for more build options.
+Inno Setup 6 or above (http://www.jrsoftware.org/isinfo.php) install system is required if you want to build the installer.
 
 '''For developers who want to use libusb-win32'''
 
@@ -134,12 +123,6 @@ This is the detailed libusb-win32 Documentation https://sourceforge.net/p/libusb
 The excellent libusb-1.0 documentation (http://libusb.sourceforge.net/api-1.0/) can also serve as a good reference even though the API is not compatible.
 
 The source codes can also serve as some kind of documentation for the libusb-win32 developers. However, examples are often the best documentations for Open Source Projects like libusb and libusb-win32, especially for the users of the library. Here are some links to https://sourceforge.net/p/libusb-win32/wiki/Examples/ using libusb-0.1 and libusb-win32. Language wrappers (DotNet, Python, Perl, Ruby, Java, etc) are also listed.
-
-==libusbK: Alternative for libusb-win32 for Windows Only Projects ==
-
-libusbK (http://libusbk.sourceforge.net/UsbK3/index.html) is the next-generation libusb-win32 kernel driver and associated library. The kernel driver (libusbK.sys) is based on KMDF and it will work with either libusb-win32 API or native libusbK API. The library (libusbK.dll) works with libusb0.sys, libusbK.sys and winusb.sys . It has dual licenses (Modified BSD and GPL).
-
-On the other hand, libusb0.sys and libusb-win32 API will still be supported (bug fix mode) even though no new features will be added.
 
 ==Portability==
 
