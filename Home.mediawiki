@@ -51,7 +51,7 @@ You should also read the FAQ (Frequently Asked Questions) at https://github.com/
 
 ==Download==
 
-Source code and binary package release can be downloaded from the either Sourceforge https://sourceforge.net/projects/libusb-win32/files or this github repo. git tree is only available from github.
+Source code and binary package release can be downloaded from this github repo.
 
 ==Installation==
 
