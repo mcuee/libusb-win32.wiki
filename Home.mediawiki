@@ -59,7 +59,7 @@ Source code and binary package release can be downloaded from the either Sourcef
 
 '''Filter Driver Installation'''
 
-Please use the latest release version. 1.2.6.0 is widely used but 1.2.7.3 version is more recommended.
+Please use the latest release version. 1.2.6.0 is widely used but the latest release version is recommended. As of April 2024, the latest relese version is 1.4.0.
 
 The filters driver is installed by a user friendly GUI installer which makes the install and uninstall process easier and more secure. 
 
