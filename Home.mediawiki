@@ -63,13 +63,15 @@ Please use the latest release version. 1.2.6.0 is widely used but the latest rel
 
 The filters driver is installed by a user friendly GUI installer which makes the install and uninstall process easier and more secure. 
 
-Download (https://sourceforge.net/projects/libusb-win32/files/) the latest filter driver installer (libusb-win32-devel-filter-x.x.x.x.zip and then unzip, or libusb-win32-devel-filter-x.x.x.x.exe ).
+Download the latest filter driver installer (libusb-win32-devel-filter-x.x.x.x.zip and then unzip, or libusb-win32-devel-filter-x.x.x.x.exe ).
 
 Close all applications which use USB devices before installing.
 
 Run the test program (testlibusb-win.exe) from the system's start menu. This program will verify the correct installation and print the descriptors of the USB devices accessible by the library.
 
 A reboot may not be necessary but is recommended.
+
+Note: libusb-win32 GUI installer is missing from 1.4.0.0 release for now. Filter GUI is available though as part of the binary package.
 
 '''Device Driver Installation'''
 
