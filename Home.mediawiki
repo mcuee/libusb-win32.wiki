@@ -73,7 +73,10 @@ A reboot may not be necessary but is recommended.
 
 '''Device Driver Installation'''
 
-Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use the customized Zadig version to install libusb-win32 device driver 1.2.7.3 version and later.
+Please use Zadig or libusbK-inf-wizard to install libusb-win32 device driver 1.2.6.0 version. Please use Zadig 2.9 version to install libusb-win32 device driver 1.4.0.0 release. Custom version of Zadig may be included in the release sometimes since Zadig will lag behind libusb-win32 release for some time.
+
+Zadig is part of libwdi project. Latest version is Zadig 2.9 which supports libusb-win32 1.4.0.0 release.
+https://github.com/pbatard/libwdi/releases/tag/v1.5.1
 
 '''Removing'''
 
